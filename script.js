@@ -603,10 +603,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const ticketBadgeLinks = document.querySelectorAll('.ticket-badge-link');
     ticketBadgeLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
+            // data-contact-type="ticket" のリンクだけ、CONTACTへの移動を自前で処理する(外部リンクは通常どおり開く)
             const contactType = this.getAttribute('data-contact-type');
             if (contactType === 'ticket') {
+                e.preventDefault();
                 // セッションストレージにフラグを設定
                 sessionStorage.setItem(TICKET_FLAG_KEY, 'true');
                 
