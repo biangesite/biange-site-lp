@@ -436,7 +436,10 @@
             {{/if}}
         </div>
 
-        <a href="#contact" onclick="toggleLiveModal()">
+        {{!-- 【期間限定】2027.02.23公演の期間だけ、予約ボタンのリンク先をラドンナのページにしています。
+             公演終了後は、下の <a ...> の1行を、次の元の1行に置き換えてください:
+             <a href="#contact" onclick="toggleLiveModal()"> --}}
+        <a href="https://www.la-donna.jp/events/20270223-2/" target="_blank" rel="noopener noreferrer" onclick="toggleLiveModal()">
             <div class="reserve-button">{{latestLive.reserveButtonText}}</div> 
         </a>
     </div>
