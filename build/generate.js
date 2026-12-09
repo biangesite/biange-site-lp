@@ -62,6 +62,32 @@ Handlebars.registerHelper('nl2br', function(text) {
   return new Handlebars.SafeString(text.replace(/\n/g, '<br>'));
 });
 
+// 改行を<br>に変換し、本文中のURL(http/https)を自動でリンクにする(NEWS用)
+// ・すでに <a>...</a> になっている部分や、タグの中身は変更しない
+// ・URLの末尾の句読点や閉じ括弧は、リンクに含めない
+Handlebars.registerHelper('nl2brLink', function(text) {
+  if (!text) return '';
+  const html = String(text).replace(/\r?\n/g, '<br>');
+  const urlRe = /https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&'()*+,;=%]+/g;
+  let inAnchor = 0;
+  const out = html.split(/(<[^>]*>)/).map(part => {
+    if (part.startsWith('<')) {
+      if (/^<a[\s>]/i.test(part)) inAnchor++;
+      else if (/^<\/a\s*>/i.test(part)) inAnchor = Math.max(0, inAnchor - 1);
+      return part;
+    }
+    if (inAnchor) return part;
+    return part.replace(urlRe, (m) => {
+      const tail = m.match(/[.,;:!?)\]']+$/);
+      const url = tail ? m.slice(0, -tail[0].length) : m;
+      const rest = tail ? tail[0] : '';
+      const safe = url.replace(/&(?!amp;)/g, '&amp;');
+      return '<a href="' + safe + '" target="_blank" rel="noopener noreferrer">' + safe + '</a>' + rest;
+    });
+  }).join('');
+  return new Handlebars.SafeString(out);
+});
+
 // 配列かどうかを判定
 Handlebars.registerHelper('isArray', function(value) {
   return Array.isArray(value);

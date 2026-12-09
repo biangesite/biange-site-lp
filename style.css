@@ -1413,7 +1413,7 @@ footer {
 }
 
 .news-accordion.open .news-item-detail {
-    max-height: 300px;
+    max-height: 1500px;  /* 長い記事がスマホで切れないよう拡大(旧300px) */
     padding: 15px 20px; 
     border-top: none;
 }
@@ -1422,6 +1422,17 @@ footer {
     text-align: left;  /* 詳細テキストも左揃え */
     margin-bottom: 5px;
     font-size: 14px;
+}
+
+/* NEWS・規約の詳細内のリンク */
+.news-item-detail a {
+    color: #e0b466;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.news-item-detail a:hover {
+    color: #fff;
 }
 
 /* NEWSカテゴリスタイル */
